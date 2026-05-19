@@ -1,0 +1,44 @@
+name: Generate and Push Protos
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout protos repository
+        uses: actions/checkout@v4
+
+      - name: Setup Buf
+        uses: bufbuild/buf-setup-action@v1.28.1
+
+      - name: Generate code
+        run: buf generate
+
+      - name: Checkout generated repository
+        uses: actions/checkout@v4
+        with:
+          # ВАЖНО: Замените 'your-org/banking-generated' на ваш реальный репозиторий
+          repository: your-org/banking-generated 
+          # СЕКРЕТЫ: Убедитесь, что токен PAT_TOKEN добавлен в GitHub Secrets (Settings -> Secrets and variables -> Actions -> New repository secret)
+          # PAT_TOKEN должен иметь права `repo` для пуша в `banking-generated`
+          token: ${{ secrets.PAT_TOKEN }}
+          path: generated-repo
+
+      - name: Copy generated files
+        run: |
+          mkdir -p generated-repo/account/v1
+          # Копируем сгенерированный код
+          cp -r gen/go/proto/account/v1/* generated-repo/account/v1/
+
+      - name: Commit and push changes
+        run: |
+          cd generated-repo
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add .
+          git commit -m "Auto-generate protos from $GITHUB_SHA" || echo "No changes to commit"
+          git push origin main

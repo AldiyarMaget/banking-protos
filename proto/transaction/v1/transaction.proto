@@ -1,0 +1,22 @@
+syntax = "proto3";
+
+package transaction.v1;
+
+option go_package = "github.com/hasenov/banking-generated/gen/go/proto/transaction/v1;transactionv1";
+
+service TransactionService {
+  rpc TransferFunds(TransferRequest) returns (TransferResponse);
+}
+
+message TransferRequest {
+  string source_account_id = 1;
+  string destination_account_id = 2;
+  int64 amount = 3; // In cents/kopecks
+  string currency = 4;
+  string idempotency_key = 5;
+}
+
+message TransferResponse {
+  string transaction_id = 1;
+  string status = 2;
+}
