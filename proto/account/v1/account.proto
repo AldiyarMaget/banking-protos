@@ -2,13 +2,42 @@ syntax = "proto3";
 
 package account.v1;
 
-option go_package = "github.com/hasen/banking-generated/account/v1;accountv1";
+option go_package = "github.com/AldiyarMaget/banking-generated/account/v1;accountv1";
 
 service AccountService {
   rpc CreateAccount(CreateAccountRequest) returns (CreateAccountResponse);
   rpc GetAccount(GetAccountRequest) returns (GetAccountResponse);
   rpc UpdateBalance(UpdateBalanceRequest) returns (UpdateBalanceResponse);
   rpc GetAccountHistory(GetAccountHistoryRequest) returns (GetAccountHistoryResponse);
+  rpc FreezeAccount(FreezeAccountRequest) returns (FreezeAccountResponse);
+  rpc CloseAccount(CloseAccountRequest) returns (CloseAccountResponse);
+  rpc UpdateAccountStatus(UpdateAccountStatusRequest) returns (UpdateAccountStatusResponse);
+}
+
+message FreezeAccountRequest {
+  string account_id = 1;
+  string reason = 2;
+}
+
+message FreezeAccountResponse {
+  string status = 1;
+}
+
+message CloseAccountRequest {
+  string account_id = 1;
+}
+
+message CloseAccountResponse {
+  string status = 1;
+}
+
+message UpdateAccountStatusRequest {
+  string account_id = 1;
+  string new_status = 2;
+}
+
+message UpdateAccountStatusResponse {
+  string status = 1;
 }
 
 message CreateAccountRequest {

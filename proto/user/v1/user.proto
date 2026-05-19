@@ -1,0 +1,29 @@
+syntax = "proto3";
+
+package user.v1;
+
+option go_package = "github.com/AldiyarMaget/banking-generated/gen/go/proto/user/v1;userv1";
+
+service UserService {
+  rpc RegisterUser(RegisterUserRequest) returns (RegisterUserResponse);
+  rpc GetUserProfile(GetUserProfileRequest) returns (GetUserProfileResponse);
+}
+
+message RegisterUserRequest {
+  string email = 1;
+  string full_name = 2;
+}
+
+message RegisterUserResponse {
+  string user_id = 1;
+}
+
+message GetUserProfileRequest {
+  string user_id = 1;
+}
+
+message GetUserProfileResponse {
+  string user_id = 1;
+  string email = 2;
+  string full_name = 3;
+}

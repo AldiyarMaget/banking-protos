@@ -1,0 +1,18 @@
+syntax = "proto3";
+
+package analytics.v1;
+
+option go_package = "github.com/AldiyarMaget/banking-generated/gen/go/proto/analytics/v1;analyticsv1";
+
+service AnalyticsService {
+  rpc SetDailyLimit(SetDailyLimitRequest) returns (SetDailyLimitResponse);
+}
+
+message SetDailyLimitRequest {
+  string account_id = 1;
+  int64 limit_amount = 2;
+}
+
+message SetDailyLimitResponse {
+  string status = 1;
+}
